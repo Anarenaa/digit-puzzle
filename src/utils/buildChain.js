@@ -10,7 +10,7 @@ function createNodes(parts) {
       first2,
       last2: value.slice(-2),
       next: [],
-      prev: [],
+      inDegree: 0,
     });
     if (!byFirst2.has(first2)) {
       byFirst2.set(first2, []);
@@ -23,7 +23,7 @@ function createNodes(parts) {
       if (nextIdx === node.idx) return;
 
       node.next.push(nextIdx);
-      nodes[nextIdx].prev.push(node.idx);
+      nodes[nextIdx].inDegree++;
     });
   });
 
@@ -42,7 +42,6 @@ function runDfs(ctx, current, used) {
   }
   if (ctx.bestIndices.length >= ctx.maxPossible) return;
 
-  const head = ctx.nodes[current[0]];
   const tail = ctx.nodes[current[current.length - 1]];
 
   for (const nextIdx of tail.next) {
@@ -52,15 +51,6 @@ function runDfs(ctx, current, used) {
     runDfs(ctx, current, used);
     current.pop();
     used[nextIdx] = false;
-  }
-
-  for (const prevIdx of head.prev) {
-    if (used[prevIdx] || ctx.steps > ctx.maxSteps) continue;
-    used[prevIdx] = true;
-    current.unshift(prevIdx);
-    runDfs(ctx, current, used);
-    current.shift();
-    used[prevIdx] = false;
   }
 }
 
@@ -81,7 +71,7 @@ export function buildChain(numbersString) {
   const nodes = createNodes(parts);
   const maxPossible = Math.max(
     1,
-    nodes.filter((node) => node.next.length || node.prev.length).length,
+    nodes.filter((node) => node.next.length > 0 || node.inDegree > 0).length,
   );
 
   const ctx = {
@@ -89,12 +79,13 @@ export function buildChain(numbersString) {
     maxPossible,
     maxSteps: calcMaxSteps(n, nodes),
     steps: 0,
-    bestIndices: [],
+    bestIndices: [0],
   };
 
   const startOrder = nodes
-    .map((_, idx) => idx)
-    .sort((a, b) => nodes[a].next.length - nodes[b].next.length);
+    .filter((node) => node.next.length > 0)
+    .sort((a, b) => a.inDegree - b.inDegree)
+    .map((node) => node.idx);
 
   for (const startIdx of startOrder) {
     if (ctx.steps > ctx.maxSteps || ctx.bestIndices.length >= maxPossible)
