@@ -1,22 +1,31 @@
 function createNodes(parts) {
-  const n = parts.length;
-  const nodes = parts.map((value, idx) => ({
-    idx,
-    value,
-    first2: value.slice(0, 2),
-    last2: value.slice(-2),
-    next: [],
-    prev: [],
-  }));
+  const byFirst2 = new Map();
+  const nodes = [];
 
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      if (i !== j && nodes[i].last2 === nodes[j].first2) {
-        nodes[i].next.push(j);
-        nodes[j].prev.push(i);
-      }
+  parts.forEach((value, idx) => {
+    const first2 = value.slice(0, 2);
+    nodes.push({
+      idx,
+      value,
+      first2,
+      last2: value.slice(-2),
+      next: [],
+      prev: [],
+    });
+    if (!byFirst2.has(first2)) {
+      byFirst2.set(first2, []);
     }
-  }
+    byFirst2.get(first2).push(idx);
+  });
+
+  nodes.forEach((node) => {
+    byFirst2.get(node.last2)?.forEach((nextIdx) => {
+      if (nextIdx === node.idx) return;
+
+      node.next.push(nextIdx);
+      nodes[nextIdx].prev.push(node.idx);
+    });
+  });
 
   return nodes;
 }

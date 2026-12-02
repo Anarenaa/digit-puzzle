@@ -24,3 +24,26 @@
 - **Fragments found:** 67 of 142 (47.2%)
 - **Number length:** 270 digits
 - **Start → end:** `716890 → 377637`
+
+## Commit `e74a568`
+
+### Summary
+
+| Metric | Value |
+| --- | ---: |
+| Frequency | 1.5642 operations/s |
+| Minimum | 598.38 ms |
+| Maximum | 872.86 ms |
+| Mean | 641.30 ms |
+| 75th percentile | 656.90 ms |
+| 99th percentile | 781.48 ms |
+| 99.5th percentile | 827.17 ms |
+| 99.9th percentile | 863.72 ms |
+| Relative measurement error | ±1.53% |
+| Samples | 64 |
+
+### Algorithm Result
+
+- **Fragments found:** 67 of 142 (47.2%)
+- **Number length:** 270 digits
+- **Start → end:** `716890 → 377637`
