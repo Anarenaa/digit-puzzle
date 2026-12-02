@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { puzzleFormSchema } from '../schemas/puzzleFormSchema';
-import { buildChain } from '../utils/buildChain';
+import { buildChain } from '../utils/chain/buildChain';
 import './Puzzle.css';
 
 export default function Puzzle() {

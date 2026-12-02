@@ -1,6 +1,6 @@
 # Performance Measurements
 
-**Benchmark:** [`buildChain.bench.js`](./src/utils/buildChain.bench.js)
+**Benchmark:** [`buildChain.bench.js`](./src/utils/chain/buildChain.bench.js)
 
 ## Commit `dec724c`
 

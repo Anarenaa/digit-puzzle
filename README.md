@@ -21,24 +21,34 @@ Open the URL printed in the terminal (usually `http://localhost:5173`).
 ## Tests and production build
 
 ```bash
-npm test        # run tests
-npm run lint    # lint the codebase
-npm run build   # create a production build in dist/
-npm run preview # preview the production build locally
+npm test                 # run unit tests
+npx vitest bench --run   # run performance benchmark
+npm run lint             # lint the codebase
+npm run build            # create a production build in dist/
+npm run preview          # preview the production build locally
 ```
 
 Run `npm run build` before `npm run preview`.
 
 ## Algorithm
 
-The chain-building function is in [`src/utils/buildChain.js`](./src/utils/buildChain.js).
-Its tests are in [`src/utils/buildChain.test.js`](./src/utils/buildChain.test.js).
+The chain-building logic is organized in [`src/utils/chain/`](./src/utils/chain/):
 
-Earlier iterations of the algorithm are available in the Git history:
+- [`buildChain.js`](./src/utils/chain/buildChain.js) — main orchestration and result formatting;
+- [`graph.js`](./src/utils/chain/graph.js) — `O(N + E)` directed graph construction using `Map`;
+- [`search.js`](./src/utils/chain/search.js) — DFS search (`runDfs`) and head/tail refinement (`improveChain`);
+- [`buildChain.test.js`](./src/utils/chain/buildChain.test.js) — unit tests;
+- [`buildChain.bench.js`](./src/utils/chain/buildChain.bench.js) — performance benchmark (recorded in [`MEASUREMENTS.md`](./MEASUREMENTS.md)).
 
-- `625ade8` — initial chain builder;
-- `4ec64df` — extended the search for longer chains;
-- `dec724c` — optimized the chain search.
+Iterations of the algorithm are available in the Git history:
+
+- `625ade8` — initial greedy chain builder;
+- `4ec64df` — extended the search with DFS and backtracking for longer chains;
+- `dec724c` — precomputed adjacency lists and adaptive step limit;
+- `6b7ba93` — replaced `O(N^2)` nested loop in `createNodes` with `Map`;
+- `8e1a8c0` — switched DFS to forward-only traversal with `inDegree` start ordering;
+- `9abeee3` — switched from global to per-start DFS step budget;
+- `b790d64` — restored longer chains by extending head and tail and reusing `Uint8Array`.
 
 View the commit history with `git log --oneline`.
 
