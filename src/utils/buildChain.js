@@ -30,11 +30,6 @@ function createNodes(parts) {
   return nodes;
 }
 
-function calcMaxSteps(n, nodes) {
-  const edgesCount = nodes.reduce((sum, node) => sum + node.next.length, 0);
-  return Math.min(4_000_000, Math.max(50_000, n * 5_000 + edgesCount * 10_000));
-}
-
 function runDfs(ctx, current, used) {
   if (++ctx.steps > ctx.maxSteps) return;
   if (current.length > ctx.bestIndices.length) {
@@ -74,24 +69,29 @@ export function buildChain(numbersString) {
     nodes.filter((node) => node.next.length > 0 || node.inDegree > 0).length,
   );
 
-  const ctx = {
-    nodes,
-    maxPossible,
-    maxSteps: calcMaxSteps(n, nodes),
-    steps: 0,
-    bestIndices: [0],
-  };
-
   const startOrder = nodes
     .filter((node) => node.next.length > 0)
     .sort((a, b) => a.inDegree - b.inDegree)
     .map((node) => node.idx);
 
+  const maxStepsPerStart = Math.max(
+    1_000,
+    Math.floor(200_000 / Math.max(1, startOrder.length)),
+  );
+
+  const ctx = {
+    nodes,
+    maxPossible,
+    maxSteps: maxStepsPerStart,
+    steps: 0,
+    bestIndices: [0],
+  };
+
   for (const startIdx of startOrder) {
-    if (ctx.steps > ctx.maxSteps || ctx.bestIndices.length >= maxPossible)
-      break;
+    if (ctx.bestIndices.length >= maxPossible) break;
     const used = Array(n).fill(false);
     used[startIdx] = true;
+    ctx.steps = 0;
     runDfs(ctx, [startIdx], used);
   }
 
