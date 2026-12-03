@@ -2,6 +2,50 @@
 
 **Benchmark:** [`buildChain.bench.js`](./src/utils/chain/buildChain.bench.js)
 
+## Commit `625ade8`
+
+### Summary
+
+| Metric                     |               Value |
+| -------------------------- | ------------------: |
+| Frequency                  | 8,904.13 operations/s |
+| Minimum                    |             0.0896 ms |
+| Maximum                    |            12.0635 ms |
+| Mean                       |             0.1407 ms |
+| 75th percentile            |             0.1637 ms |
+| 99th percentile            |             0.5824 ms |
+| 99.5th percentile          |             0.6831 ms |
+| 99.9th percentile          |             2.2889 ms |
+| Relative measurement error |              ±3.61% |
+| Samples                    |               7,108 |
+
+### Algorithm Result
+
+- **Fragments found:** 12 of 142 (8.5%)
+- **Number length:** 50 digits
+- **Start → end:** `357057 → 942517`
+
+## Commit `4ec64df`
+
+### Summary
+
+| Metric | Value |
+| --- | ---: |
+| Frequency | 0.0493 operations/s |
+| Minimum | 19603.36 ms |
+| Maximum | 20769.08 ms |
+| Mean | 20293.07 ms |
+| 75th percentile | 20615.03 ms |
+| 99th percentile | 20769.08 ms |
+| Relative measurement error | ±2.77% |
+| Samples | 5 |
+
+### Algorithm Result
+
+- **Fragments found:** 67 of 142 (47.2%)
+- **Number length:** 270 digits
+- **Start → end:** `716890 → 942517`
+
 ## Commit `dec724c`
 
 ### Summary
@@ -25,7 +69,7 @@
 - **Number length:** 270 digits
 - **Start → end:** `716890 → 377637`
 
-## Commit `e74a568`
+## Commit `6b7ba93`
 
 ### Summary
 
@@ -48,7 +92,7 @@
 - **Number length:** 270 digits
 - **Start → end:** `716890 → 377637`
 
-## Commit `163da36`
+## Commit `8e1a8c0`
 
 ### Summary
 
@@ -71,7 +115,7 @@
 - **Number length:** 262 digits
 - **Start → end:** `498291 → 367493`
 
-## Commit `0a0c86c`
+## Commit `9abeee3`
 
 ### Summary
 
@@ -94,7 +138,7 @@
 - **Number length:** 262 digits
 - **Start → end:** `498291 → 367493`
 
-## Commit `4939ac6`
+## Commit `dfc8a86`
 
 ### Summary
 
@@ -115,4 +159,4 @@
 
 - **Fragments found:** 67 of 142 (47.2%)
 - **Number length:** 270 digits
-- **Start → end:** `716890 → 377637`
+- **Start → end:** `716890 → 367493`

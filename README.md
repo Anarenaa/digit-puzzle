@@ -48,7 +48,8 @@ Iterations of the algorithm are available in the Git history:
 - `6b7ba93` — replaced `O(N^2)` nested loop in `createNodes` with `Map`;
 - `8e1a8c0` — switched DFS to forward-only traversal with `inDegree` start ordering;
 - `9abeee3` — switched from global to per-start DFS step budget;
-- `b790d64` — restored longer chains by extending head and tail and reusing `Uint8Array`.
+- `dfc8a86` — restored longer chains by extending head and tail and reusing `Uint8Array`;
+- `04a50c3` — split the algorithm into modular files under `src/utils/chain/`.
 
 View the commit history with `git log --oneline`.
 
